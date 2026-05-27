@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipi Indonesia | Jual Beli Ramah & Cepat</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome Icons for modern aesthetic -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- MAIN HEADER -->
+  <header>
+    <div class="container">
+      <!-- Top Utility Nav -->
+      <div class="header-top">
+        <div class="header-top-left">
+          <a href="#/seller" class="top-link" id="seller-center-link"><i class="fa-solid fa-store"></i> Seller Center</a>
+          <span class="top-link">|</span>
+          <span class="top-link">Download Aplikasi Shipi</span>
+          <span class="top-link">|</span>
+          <span class="top-link">Ikuti kami di Sosial Media</span>
+        </div>
+        <div class="header-top-right">
+          <!-- Role & Account Switcher -->
+          <span class="role-badge" id="current-role-badge">Buyer</span>
+          <div class="user-switcher">
+            <span style="font-weight: 600; opacity: 0.9;">Simulasikan User: </span>
+            <select id="user-select" style="background: rgba(255,255,255,0.2); color: white; border: none; padding: 2px 8px; border-radius: 4px; font-weight: bold; outline: none; cursor: pointer;">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <span class="top-link">|</span>
+          <span id="shipipay-balance" style="font-weight: 700; color: #ffeb3b;"><i class="fa-solid fa-wallet"></i> ShipiPay: Rp 0</span>
+        </div>
+      </div>
+
+      <!-- Main Logo, Search & Cart -->
+      <div class="header-main">
+        <a href="#/" class="logo">
+          <i class="fa-solid fa-bag-shopping"></i> shipi<span>shopee</span>
+        </a>
+        
+        <div class="search-container">
+          <input type="text" id="search-input" class="search-input" placeholder="Cari produk impianmu di Shipi... (contoh: Kaos, TWS, Serum)">
+          <button id="search-button" class="search-button">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <a href="#/cart" class="cart-icon-container">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <div class="cart-badge" id="cart-count">0</div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION PATH / BREADCRUMB -->
+  <div class="nav-path">
+    <div class="container" id="breadcrumb-content">
+      <a href="#/">Home</a> &gt; <span>Beranda</span>
+    </div>
+  </div>
+
+  <!-- MAIN DYNAMIC CONTENT AREA -->
+  <main class="container" id="app">
+    <!-- Pages will be rendered here dynamically by app.js -->
+    <div class="text-center" style="padding: 100px 0;">
+      <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 48px; color: var(--primary); margin-bottom: 20px;"></i>
+      <h3>Memuat Shipi...</h3>
+    </div>
+  </main>
+
+  <!-- REVIEW MODAL -->
+  <div id="review-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Beri Ulasan Produk</h3>
+        <button onclick="closeReviewModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <input type="hidden" id="review-product-id">
+      <input type="hidden" id="review-order-id">
+      
+      <div class="form-group text-center">
+        <p class="form-label" style="font-size: 15px; margin-bottom: 10px;">Bagaimana kualitas produk ini secara keseluruhan?</p>
+        <div class="star-rating-select" id="star-rating-select">
+          <span data-value="1"><i class="fa-solid fa-star"></i></span>
+          <span data-value="2"><i class="fa-solid fa-star"></i></span>
+          <span data-value="3"><i class="fa-solid fa-star"></i></span>
+          <span data-value="4"><i class="fa-solid fa-star"></i></span>
+          <span data-value="5" class="active"><i class="fa-solid fa-star"></i></span>
+        </div>
+        <p id="star-rating-label" style="font-weight: 700; color: var(--warning);">Sangat Baik</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="review-comment">Tulis ulasan Anda (minimal 5 karakter):</label>
+        <textarea id="review-comment" class="review-textarea" placeholder="Bagikan penilaian Anda tentang kecocokan ukuran, kualitas bahan, kecepatan pengiriman, dll."></textarea>
+      </div>
+
+      <button id="btn-submit-review" class="btn-primary" style="width: 100%;">Kirim Ulasan</button>
+    </div>
+  </div>
+
+  <!-- SYSTEM DATABASE INSPECTOR PANEL -->
+  <div id="db-inspector" class="db-inspector collapsed">
+    <div class="db-inspector-header" id="db-inspector-toggle">
+      <div class="db-inspector-title">
+        <div class="db-status-dot"></div>
+        <i class="fa-solid fa-database"></i> SHIPI DATABASE ENGINE (LOCAL STORAGE ACTIVE)
+      </div>
+      <div>
+        <span style="font-size: 11px; opacity: 0.8; font-weight: 600; margin-right: 12px;">Klik untuk Buka/Tutup Inspector</span>
+        <i class="fa-solid fa-chevron-up" id="inspector-arrow"></i>
+      </div>
+    </div>
+    <div class="db-inspector-tabs" id="db-tabs">
+      <button class="db-inspector-tab active" data-table="users">Tabel: users</button>
+      <button class="db-inspector-tab" data-table="shops">Tabel: shops</button>
+      <button class="db-inspector-tab" data-table="products">Tabel: products</button>
+      <button class="db-inspector-tab" data-table="cart">Tabel: cart</button>
+      <button class="db-inspector-tab" data-table="orders">Tabel: orders</button>
+      <button class="db-inspector-tab" data-table="reviews">Tabel: reviews</button>
+      <button class="db-inspector-tab" data-table="vouchers">Tabel: vouchers</button>
+    </div>
+    <div class="db-inspector-body">
+      <pre class="db-json-view" id="db-json-content">// Memuat data tabel...</pre>
+      <div class="db-controls">
+        <h4 style="font-size: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 6px; margin-bottom: 8px;">DATABASE UTILITIES</h4>
+        <button class="db-control-btn" id="db-btn-topup">
+          <i class="fa-solid fa-coins" style="color: #ffeb3b;"></i> Top Up Rp 500.000 ShipiPay
+        </button>
+        <button class="db-control-btn" id="db-btn-add-voucher">
+          <i class="fa-solid fa-ticket" style="color: #00c6ff;"></i> Tambah Voucher Baru (SHIPIOKETOP)
+        </button>
+        <button class="db-control-btn danger" id="db-btn-reset">
+          <i class="fa-solid fa-triangle-exclamation"></i> Reset Database (Seed Ulang)
+        </button>
+        <div style="font-size: 10px; color: var(--gray-500); line-height: 1.4; margin-top: auto;">
+          * Setiap perubahan pada form web akan langsung di-commit ke LocalStorage secara real-time.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

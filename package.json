@@ -1,0 +1,19 @@
+{
+  "name": "shipi-ecommerce",
+  "version": "1.0.0",
+  "description": "E-Commerce Shopee Clone named Shipi",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve .",
+    "start": "npx -y serve ."
+  },
+  "keywords": [
+    "shopee",
+    "clone",
+    "ecommerce",
+    "localstorage",
+    "vanilla-js"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}
